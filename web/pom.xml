@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Maven的9大模型：
+            pom模型：
+            约定目录结构：
+            坐标体系
+            仓库：中央仓库、镜像仓库、私服、本地仓库
+            继承：
+            聚合：
+            依赖：
+            插件和目标
+            生命周期：
+                默认生命周期：validate、compile、test、package、verify、install、deploy
+                清理生命周期：pre-clean、clean、post-clean
+                站点生命周期：pre-site、site、post-site、site-deploy
+    -->
+
+    <parent>
+        <groupId>com.nyh</groupId>
+        <artifactId>lease</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>web</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>web-admin</module>
+        <module>web-app</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!--
+            web模块依赖common和model模块，那么web模块的子模块可以直接继承使用common和model模块的内容
+        -->
+        <dependency>
+            <groupId>com.nyh</groupId>
+            <artifactId>common</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <!--
+                compile表示编译时依赖，具有传递性，源码、测试、部署有效
+                provided不具有传递性，源码、测试有效，部署无效
+                runtime不具有传递性，源码、测试无效，部署有效
+                test不具有传递性，源码、部署无效，测试有效
+            -->
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.nyh</groupId>
+            <artifactId>model</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 1️⃣ 编译插件 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <!-- 2️⃣ Spring Boot 打包插件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

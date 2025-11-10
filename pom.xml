@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--  继承Spring Boot父工程  -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.6</version>
+    </parent>
+
+    <groupId>com.nyh</groupId>
+    <artifactId>lease</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <!--
+        packaging：
+            pom 父工程
+            jar 生成jar包（默认类型）
+            war 生成war包
+    -->
+    <packaging>pom</packaging>
+
+    <!--
+        Maven聚合
+    -->
+    <modules>
+        <module>common</module>
+        <module>model</module>
+        <module>web</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <spring.version>3.5.6</spring.version>
+        <!--    Mybatis Plus：持久层框架    -->
+        <mybatis-plus.version>3.5.14</mybatis-plus.version>
+        <springdoc.version>2.7.0</springdoc.version>
+        <!--    Knif4j：OpenAPI    -->
+        <knife4j.version>4.5.0</knife4j.version>
+        <!--    JJWT：token web json    -->
+        <jwt.version>0.13.0</jwt.version>
+        <!--    EasyCaptcha：图片验证码    -->
+        <easycapycha.version>1.6.2</easycapycha.version>
+        <!--    Minio：minio分布式对象存储    -->
+        <minio.version>8.6.0</minio.version>
+    </properties>
+
+    <!--
+        dependencyManagement：统一管理依赖版本，父工程中使用的时候，只做依赖管理，不会下载导入依赖
+            子模块中，需要依赖时，还需要再次声明，只是不需要配置版本信息和依赖范围，由父工程统一管理
+        dependencies：父工程使用的时候，做依赖管理，会下载并导入依赖
+            子模块中，直接使用无需声明
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!--
+                mybatis-plus-jsqlparser 是 MyBatis-Plus（MP） 的一个非常重要的内部模块，它用来在 执行 SQL 前后 对语句进行 自动解析与改写（SQL 重写），常用于实现：
+                    ✅ 多租户（Tenant）拦截
+                    ✅ 数据权限控制（Data Scope）
+                    ✅ 表名动态替换（TableNameHandler）
+                    ✅ 逻辑删除（LogicDelete）
+                    ✅ 自动追加条件（例如 WHERE 子句）
+                    ✅ 分页（Pagination）SQL 改写
+            -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+
+
+            <!--
+                对外公开的 API（接口定义）
+            -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jwt.version}</version>
+            </dependency>
+
+            <!--
+                实现层（真正的逻辑实现）
+            -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <!--
+                JSON 解析支持（序列化/反序列化）
+            -->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId> <!-- 用于 JSON 解析 -->
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/com.github.whvcse/easy-captcha -->
+            <dependency>
+                <groupId>com.github.whvcse</groupId>
+                <artifactId>easy-captcha</artifactId>
+                <version>${easycapycha.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

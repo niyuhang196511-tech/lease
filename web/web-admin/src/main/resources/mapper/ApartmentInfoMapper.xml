@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.ApartmentInfoMapper">
+    <select id="pageApartmentItemByQuery" resultType="com.nyh.lease.web.admin.vo.apartment.ApartmentItemVO">
+        SELECT apartment.*,
+        IFNULL(room.total_rom_count, 0) AS total_rom_count,
+        IFNULL(room.total_rom_count, 0) - IFNULL(agreement.total_agreement_count, 0) AS total_agreement_count
+        FROM apartment_info AS apartment
+        LEFT JOIN (SELECT apartment_id, COUNT(1) AS total_rom_count
+        FROM room_info
+        WHERE is_deleted = 0
+        AND is_release = 1
+        GROUP BY apartment_id) AS room ON room.apartment_id = apartment.id
+        LEFT JOIN (SELECT apartment_id,
+        COUNT(1) AS total_agreement_count
+        FROM lease_agreement AS agrement
+        WHERE is_deleted = 0
+        AND `status` IN (2, 5)
+        GROUP BY apartment_id) AS agreement ON agreement.apartment_id = apartment.id
+        <where>
+            apartment.is_deleted = 0
+            <if test="apartmentQueryDTO.provinceId != null">
+                AND apartment.province_id =
+                #{apartmentQueryDTO.provinceId}
+            </if>
+            <if test="apartmentQueryDTO.cityId != null">
+                AND apartment.city_id =
+                #{apartmentQueryDTO.cityId}
+            </if>
+            <if test="apartmentQueryDTO.districtId != null">
+                AND apartment.district_id =
+                #{apartmentQueryDTO.districtId}
+            </if>
+        </where>
+    </select>
+</mapper>

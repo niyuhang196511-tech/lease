@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.ViewAppointmentMapper">
+
+    <resultMap id="pageAppointmentByQueryRM" type="com.nyh.lease.web.admin.vo.appointment.AppointmentVO">
+        <association property="apartmentInfo" javaType="com.nyh.lease.model.entity.ApartmentInfo">
+            <id property="id" column="apartment_id"/>
+            <result property="name" column="apartment_name"/>
+        </association>
+    </resultMap>
+
+    <select id="pageAppointmentByQuery" resultMap="pageAppointmentByQueryRM">
+        select va.id,
+        va.user_id,
+        va.name,
+        va.phone,
+        va.appointment_time,
+        va.additional_info,
+        va.appointment_status,
+        ai.id as apartment_id,
+        ai.name as apartment_name,
+        ai.district_id,
+        ai.district_name,
+        ai.city_id,
+        ai.city_name,
+        ai.province_id,
+        ai.province_name
+        from view_appointment as va
+        left join apartment_info as ai on ai.id = va.apartment_id and va.is_deleted = 0
+        <where>
+            va.is_deleted = 0
+            <if test="appointmentQueryDTO.provinceId != null">
+                AND ai.province_id =
+                #{appointmentQueryDTO.provinceId}
+            </if>
+            <if test="appointmentQueryDTO.cityId != null">
+                AND ai.city_id =
+                #{appointmentQueryDTO.cityId}
+            </if>
+            <if test="appointmentQueryDTO.districtId != null">
+                AND ai.district_id =
+                #{appointmentQueryDTO.districtId}
+            </if>
+            <if test="appointmentQueryDTO.apartmentId != null">
+                AND va.apartment_id =
+                #{appointmentQueryDTO.apartmentId}
+            </if>
+            <if test="appointmentQueryDTO.name != null">
+                AND va.name LIKE CONCAT('%',
+                #{appointmentQueryDTO.name},
+                '%'
+                )
+            </if>
+            <if test="appointmentQueryDTO.phone != null">
+                AND va.phone =
+                #{appointmentQueryDTO.phone}
+            </if>
+        </where>
+
+    </select>
+</mapper>

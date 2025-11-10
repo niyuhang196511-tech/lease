@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.LeaseAgreementMapper">
+    <resultMap id="pageAgreementByQueryRM" type="com.nyh.lease.web.admin.vo.agreement.AgreementVO">
+        <association property="apartmentInfo" javaType="com.nyh.lease.model.entity.ApartmentInfo">
+            <id property="id" column="apartment_id"/>
+            <result property="name" column="apartment_name"/>
+        </association>
+        <association property="roomInfo" javaType="com.nyh.lease.model.entity.RoomInfo">
+            <id property="id" column="room_id"/>
+        </association>
+        <association property="paymentType" javaType="com.nyh.lease.model.entity.PaymentType">
+            <id property="id" column="payment_type_id"/>
+            <result property="name" column="payment_type_name"/>
+        </association>
+        <association property="leaseTerm" javaType="com.nyh.lease.model.entity.LeaseTerm">
+            <id property="id" column="lease_term_id"/>
+        </association>
+    </resultMap>
+    <select id="pageAgreementByQuery" resultMap="pageAgreementByQueryRM">
+        select la.id,
+        la.phone,
+        la.name,
+        la.identification_number,
+        la.lease_start_date,
+        la.lease_end_date,
+        la.rent,
+        la.deposit,
+        la.status,
+        la.source_type,
+        la.additional_info,
+        ai.id as apartment_id,
+        ai.name as apartment_name,
+        ai.district_id,
+        ai.district_name,
+        ai.city_id,
+        ai.city_name,
+        ai.province_id,
+        ai.province_name,
+        ri.id as room_id,
+        ri.room_number,
+        pt.id as payment_type_id,
+        pt.name as payment_type_name,
+        pt.pay_month_count,
+        lt.id as lease_term_id,
+        lt.month_count,
+        lt.unit
+        from lease_agreement as la
+        left join apartment_info as ai on ai.id = la.apartment_id and ai.is_deleted = 0
+        left join room_info as ri on ri.id = la.room_id and ri.is_deleted = 0
+        left join payment_type as pt on pt.id = la.payment_type_id and pt.is_deleted = 0
+        left join lease_term as lt on lt.id = la.lease_term_id and lt.is_deleted = 0
+        <where>
+            la.is_deleted = 0
+            <if test="agreementQueryDTO.provinceId != null">
+                and ai.province_id =
+                #{agreementQueryDTO.provinceId}
+            </if>
+            <if test="agreementQueryDTO.cityId != null">
+                and ai.cityId =
+                #{agreementQueryDTO.cityId}
+            </if>
+            <if test="agreementQueryDTO.districtId != null">
+                and ai.districtId =
+                #{agreementQueryDTO.districtId}
+            </if>
+            <if test="agreementQueryDTO.apartmentId != null">
+                and la.province_id =
+                #{agreementQueryDTO.apartmentId}
+            </if>
+            <if test="agreementQueryDTO.roomNumber != null">
+                and ri.roomNumber like concat( '%',
+                #{agreementQueryDTO.roomNumber},
+                '%'
+                )
+            </if>
+            <if test="agreementQueryDTO.name != null">
+                and la.name like concat( '%',
+                #{agreementQueryDTO.name},
+                '%'
+                )
+            </if>
+            <if test="agreementQueryDTO.phone != null">
+                and la.phone like concat( '%',
+                #{agreementQueryDTO.phone},
+                '%'
+                )
+            </if>
+        </where>
+    </select>
+</mapper>

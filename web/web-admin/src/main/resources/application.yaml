@@ -1,0 +1,38 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.16.100:3306/lease?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8
+    username: root
+    password: root
+    hikari:
+      connection-test-query: SELECT 1 # 自动检测连接
+      connection-timeout: 60000 #数据库连接超时时间,默认30秒
+      idle-timeout: 500000 #空闲连接存活最大时间，默认600000（10分钟）
+      max-lifetime: 540000 #此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认1800000即30分钟
+      maximum-pool-size: 12 #连接池最大连接数，默认是10
+      minimum-idle: 10 #最小空闲连接数量
+      pool-name: SPHHikariPool # 连接池名称
+  servlet:
+    multipart:
+      max-file-size: 200MB # 上传文件大小
+      max-request-size: 200MB # 上传请求大小
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss # 全局时间格式化
+    time-zone: GMT+8 # 全局时区
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    map-underscore-to-camel-case: true # 开启下划线转驼峰
+    auto-mapping-behavior: full # 开启自动映射
+logging:
+  level:
+    com.nyh.lease.web.admin.mapper: debug
+minio:
+  endpoint: http://192.168.16.100:9000
+  access-key: j6yXrt5m9Oa7ozaep5T9
+  secret-key: fsVLOfChdhPDjtbKacgCuwZknL2Csqo09lZaXoKe
+  bucket-name: lease
+#springdoc:
+#  default-flat-param-object: true # 开启参数展开

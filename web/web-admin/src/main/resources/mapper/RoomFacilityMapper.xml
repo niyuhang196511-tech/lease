@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.RoomFacilityMapper">
+    <select id="findFacilityInfoListByRoomId" resultType="com.nyh.lease.model.entity.FacilityInfo">
+        select fi.*
+        from facility_info as fi
+        where fi.is_deleted = 0
+          and
+            fi.id in (select rf.facility_id from room_facility as rf where rf.is_deleted = 0 and rf.room_id = #{roomId})
+    </select>
+</mapper>

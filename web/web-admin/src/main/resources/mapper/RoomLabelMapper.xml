@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.RoomLabelMapper">
+    <select id="findLabelInfoListByRoomId" resultType="com.nyh.lease.model.entity.LabelInfo">
+        select li.*
+        from label_info as li
+        where li.is_deleted = 0
+          and li.id in (select rl.label_id from room_label as rl where rl.is_deleted = 0 and rl.room_id = #{roomId})
+    </select>
+</mapper>
