@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nyh.lease.web.admin.mapper.SystemUserMapper">
+    <select id="pageSystemUserByQuery" resultType="com.nyh.lease.web.admin.vo.system.user.SystemUserItemVO">
+        select su.*,
+        sp.name as post_name
+        from system_user as su
+        left join system_post as sp on sp.id = su.post_id and sp.is_deleted = 0
+        <where>
+            su.is_deleted = 0
+            <if test="systemUserQueryDTO.name != null">
+                and su.name like concat('%',
+                #{systemUserQueryDTO.name},
+                '%'
+                )
+            </if>
+            <if test="systemUserQueryDTO.phone != null">
+                and su.phone like concat('%',
+                #{systemUserQueryDTO.phone},
+                '%'
+                )
+            </if>
+        </where>
+    </select>
+</mapper>
